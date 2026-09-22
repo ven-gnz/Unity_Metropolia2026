@@ -14,7 +14,7 @@ public class Swipe : MonoBehaviour
     private float dps = 10.0f; // high DPS to combat the short lifetime. A normalization for 0.2s lifetime -
                                // so torch deals 1 damage killing smallest enemies
 
-    private float _radius = 3.0f; // DAMAGE
+    private float _radius = 1.5f; // DAMAGE
     private float _angle = 120.0f;
 
     private bool _forward;

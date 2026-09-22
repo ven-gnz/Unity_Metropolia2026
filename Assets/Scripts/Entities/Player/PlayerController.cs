@@ -10,7 +10,6 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D _rb;
     [SerializeField] float movementSpeed = 10.0f;
     [SerializeField] SpriteRenderer _characterBody;
-    [SerializeField] ParticleSystem _overdriveParticles;
     [SerializeField] private Animator _animator;
     [SerializeField] private PlayerDirection _playerDirection;
 
@@ -23,9 +22,7 @@ public class PlayerController : MonoBehaviour
     Color defaultTorchColor = new Color(0.7f, 0.5f, 0.5f);
     Color overdriveTorchColor = new Color(1.0f, 0.2f, 0.2f);
 
-    private Material playerMaterial;
-    private static readonly int OverdriveAmount =
-    Shader.PropertyToID("_OverdriveAmount");
+
     [SerializeField] private SpriteRenderer playerSprite;
     Color color;
     private bool isDead; // I guess we can keep this for the animator
@@ -48,9 +45,6 @@ public class PlayerController : MonoBehaviour
         color = _characterBody.color;
         isDead = false;
         _healthSystem.OnPlayerDeath += PlayDeathAnimation;
-        playerMaterial = playerSprite.material;
-        playerMaterial.SetFloat(OverdriveAmount, 0f);
-        _overdriveParticles.Stop();
         _healthSystem.OnHealthStateChanged += HandleHealthStateChanged;
         _staffController = FindAnyObjectByType<PlayerStaffController>();
         _staffController.OnGameStarted();
@@ -76,10 +70,6 @@ public class PlayerController : MonoBehaviour
         _characterBody.flipX = !isEastFacing;
     }
 
-    public void SetOverdrive(float amount)
-    {
-        playerMaterial.SetFloat(OverdriveAmount, amount);
-    }
 
 
 
@@ -160,14 +150,10 @@ public class PlayerController : MonoBehaviour
         else if (newState == HealthState.Overdrive)
         {
             movementSpeed = 12.5f;
-            SetOverdrive(0.7f);
-            _overdriveParticles.Play();
             torch.color = overdriveTorchColor;
         }
         else if (newState == HealthState.Normal)
         {
-            SetOverdrive(0.0f);
-            _overdriveParticles.Stop();
             movementSpeed = 10.0f;
             torch.intensity = 1.0f;
             torch.color = defaultTorchColor;

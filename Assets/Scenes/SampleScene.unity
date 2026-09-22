@@ -5711,7 +5711,7 @@ MonoBehaviour:
   _projectilePool: {fileID: 690569167}
   _staff: {fileID: 690569169}
   player: {fileID: 1861740455}
-  swipeCooldown: 0.5
+  swipeCooldown: 1
   mainCamera: {fileID: 0}
   _animator: {fileID: 1385582825}
 --- !u!4 &690569169 stripped
@@ -10276,11 +10276,6 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 5206972489622863278, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
   m_PrefabInstance: {fileID: 6506244965204465635}
   m_PrefabAsset: {fileID: 0}
---- !u!198 &1385582822 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 8727882934524084861, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
-  m_PrefabInstance: {fileID: 6506244965204465635}
-  m_PrefabAsset: {fileID: 0}
 --- !u!95 &1385582825 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4949564755466446461, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
@@ -11885,6 +11880,7 @@ MonoBehaviour:
   ghostDeath: {fileID: 8300000, guid: 5d07b1c36dc5a734a86a1e8ca76e156f, type: 3}
   fireRing: {fileID: 8300000, guid: ee48f8b5f865ee348879ae979aee837a, type: 3}
   onPlayerDeath: {fileID: 8300000, guid: 7dd89413303dfcb42ab1b4b0cb4898d8, type: 3}
+  onTorchSwipe: {fileID: 8300000, guid: 8fe8ccf48a2f0ae4faa3bd83009b8847, type: 3}
   musicVolume: 0
   SFXVolume: 0
   masterVolume: 0
@@ -16013,7 +16009,7 @@ PrefabInstance:
     - target: {fileID: 8245374138684779797, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       propertyPath: _overdriveParticles
       value: 
-      objectReference: {fileID: 1385582822}
+      objectReference: {fileID: 0}
     - target: {fileID: 8727882934524084861, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       propertyPath: TrailModule.enabled
       value: 0

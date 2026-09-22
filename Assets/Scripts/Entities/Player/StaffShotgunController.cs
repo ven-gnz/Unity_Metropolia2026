@@ -16,9 +16,9 @@ public class StaffShotgunController : MonoBehaviour
 
 
 
-    [SerializeField] private float swipeCooldown = 0.2f;
+    [SerializeField] private float swipeCooldown = 1.0f;
     private bool _swipeForward = true;
-    private float nextSwipeTime;
+    private float nextSwipeTime = 1.0f;
     private Swipe _activeSwipe;
 
     private float chargeTime;
@@ -211,6 +211,8 @@ public class StaffShotgunController : MonoBehaviour
 
     void UseSwipe()
     {
+        _animator.SetBool("isSwiping", true);
+        AudioManager.Instance.PlayOnTorchSwiped();
         Swipe swipe = Instantiate(_swipe);
         swipe.Initialize(
         GameManager.Instance.GetPlayerReference().transform.position,

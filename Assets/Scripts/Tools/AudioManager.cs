@@ -83,6 +83,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip ghostDeath;
     [SerializeField] private AudioClip fireRing;
     [SerializeField] private AudioClip onPlayerDeath;
+    [SerializeField] private AudioClip onTorchSwipe;
   
 
     private AudioSource[] _sfxSources;
@@ -317,6 +318,11 @@ public class AudioManager : MonoBehaviour
     public void PlayOnPlayerDeath()
     {
         PlaySFX(onPlayerDeath, 1.0f);
+    }
+
+    public void PlayOnTorchSwiped()
+    {
+        PlaySFX(onTorchSwipe, 0.8f);
     }
 
     public void AddToMusicQueue(AudioClip clip, bool repeat)
