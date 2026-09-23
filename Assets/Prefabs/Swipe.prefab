@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Swipe
   _particles: {fileID: 6382024405861356685}
-  _lifetime: 0.2
+  _lifetime: 1
 --- !u!1 &8851860348008159185
 GameObject:
   m_ObjectHideFlags: 0

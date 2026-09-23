@@ -14,8 +14,9 @@ public class Swipe : MonoBehaviour
     private float dps = 10.0f; // high DPS to combat the short lifetime. A normalization for 0.2s lifetime -
                                // so torch deals 1 damage killing smallest enemies
 
-    private float _radius = 1.5f; // DAMAGE
+    private float _radius = 2.0f; // DAMAGE
     private float _angle = 120.0f;
+    int _swipeCount = 4;
 
     private bool _forward;
     private float _elapsed;
@@ -81,17 +82,19 @@ public class Swipe : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        
         _elapsed += Time.deltaTime;
 
         float progress = Mathf.Clamp01(
-            _elapsed / _lifetime
+            _elapsed / (0.5f * _lifetime)
         );
+        
 
         if (!_forward)
         {
             progress = 1f - progress;
         }
+        progress = Mathf.PingPong(progress * _swipeCount, 1f);
 
         SwipePosition = GetPointOnArc(progress);
         transform.position = SwipePosition;

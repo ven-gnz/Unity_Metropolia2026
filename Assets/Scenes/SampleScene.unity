@@ -5711,7 +5711,7 @@ MonoBehaviour:
   _projectilePool: {fileID: 690569167}
   _staff: {fileID: 690569169}
   player: {fileID: 1861740455}
-  swipeCooldown: 1
+  swipeCooldown: 1.5
   mainCamera: {fileID: 0}
   _animator: {fileID: 1385582825}
 --- !u!4 &690569169 stripped
@@ -15717,7 +15717,7 @@ PrefabInstance:
     - target: {fileID: 5206972489622863278, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: e7025d7a409f5d5479e54b6783f05930, type: 2}
+      objectReference: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 5689546517539246527, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       propertyPath: _radius
       value: 2.5

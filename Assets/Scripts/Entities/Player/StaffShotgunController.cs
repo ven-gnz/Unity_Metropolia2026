@@ -16,7 +16,7 @@ public class StaffShotgunController : MonoBehaviour
 
 
 
-    [SerializeField] private float swipeCooldown = 1.0f;
+    [SerializeField] private float swipeCooldown = 1.5f;
     private bool _swipeForward = true;
     private float nextSwipeTime = 1.0f;
     private Swipe _activeSwipe;

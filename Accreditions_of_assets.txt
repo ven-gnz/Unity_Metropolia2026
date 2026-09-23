@@ -2,21 +2,27 @@
 Font: 
 Pizel(2021) by CopheeMoth:
 https://opengameart.org/content/pizel-font
-- used throughout the game UI & In-game HUD
 
 
-Additional visual elements:
+Visuals:
+
+Main Artist : Purotenki
+- Menus & UI
+- Character sprites
+- Boss
 
 
+Additionally, the enemies and the background tiles were based on an asset collection provided by Metropolia open UAS "Unity non-stop" course
+
+
+Additional visuals:
 Skull Pixel Art(2024) by Cal McEachern
 https://opengameart.org/content/skull-pixel-art
-
 
 A modification on Fossil (Undead) RPG Enemy Sprites(2011) by Redhsrike:
 https://opengameart.org/content/fossil-undead-rpg-enemy-sprites
 Modification done by Flying Tiger Comics(2016):
 https://opengameart.org/content/fossil-undead-rpg-enemy-mod-therapsid-charset
-
 
 Misc. Dark Fantasy Scenere Sprites(2012) by ETTiNGRiNDER
 https://opengameart.org/content/misc-dark-fantasy-scenery-sprites
@@ -24,11 +30,12 @@ https://opengameart.org/content/misc-dark-fantasy-scenery-sprites
 Ghost (2020) by StygianChrno (Pixel asset)
 https://opengameart.org/content/ghost-5
 
+Smoke & Fire Animated Particle [16x16] (2016) by KnoblePersona
+https://opengameart.org/content/smoke-fire-animated-particle-16x16
 
 
-SFX:
 
-
+Audio:
 Ghost (Sound effect) by Ogrebane
 https://opengameart.org/content/ghost
 
