@@ -45,7 +45,6 @@ public class PlayerController : MonoBehaviour
         color = _characterBody.color;
         isDead = false;
         _healthSystem.OnPlayerDeath += PlayDeathAnimation;
-        _healthSystem.OnHealthStateChanged += HandleHealthStateChanged;
         _staffController = FindAnyObjectByType<PlayerStaffController>();
         _staffController.OnGameStarted();
     }
@@ -138,30 +137,7 @@ public class PlayerController : MonoBehaviour
         return isDead;
     }
 
-    public void HandleHealthStateChanged(HealthState newState)
-    {
-        if (newState == HealthState.Underdrive)
-        {
-            movementSpeed = 9.0f;
-            color.a = 0.75f;
-            _characterBody.color = color;
-            torch.intensity = 0.25f;
-        }
-        else if (newState == HealthState.Overdrive)
-        {
-            movementSpeed = 12.5f;
-            torch.color = overdriveTorchColor;
-        }
-        else if (newState == HealthState.Normal)
-        {
-            movementSpeed = 10.0f;
-            torch.intensity = 1.0f;
-            torch.color = defaultTorchColor;
-            color.a = 1.0f;
-            _characterBody.color = color;
-        }
 
-    }
 
     private void UpdateAnimator()
     {

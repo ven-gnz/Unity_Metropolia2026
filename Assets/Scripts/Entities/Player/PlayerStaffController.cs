@@ -58,7 +58,7 @@ public class PlayerStaffController : MonoBehaviour
         playerHealth = player.GetComponent<PlayerHealthSystem>();
 
         playerHealth.OnPlayerDeath += StopStaffControl;
-        playerHealth.OnHealthStateChanged += HandleHealthStateChanged;
+
         controlStaff = true;
         staffLight.intensity = 0f;
         staffLight.color = defaultStafflightColor;
@@ -105,8 +105,8 @@ public class PlayerStaffController : MonoBehaviour
             Time.time >= _nextRingTime)
         {
             _nextRingTime = Time.time + 1f / _ringRate;
-            float expended = playerHealth.TryRequestFireRing();
-            if(expended > 0.0f) UseFireRing(expended);
+            //float expended = playerHealth.TryRequestFireRing();
+            //if(expended > 0.0f) UseFireRing(expended);
         }
     }
 
@@ -187,31 +187,7 @@ public class PlayerStaffController : MonoBehaviour
         staffLight.intensity = 0f;
     }
 
-    public void HandleHealthStateChanged(HealthState newState)
-    {
-        if (newState == HealthState.Underdrive)
-        {
-            _fireRate = _underdriveFirerate;
-            currentSpread = underdriveSpread;
-            staffLight.intensity = 0.05f;
-            doubleShotChance = 0.1f;
-        }
-        else if (newState == HealthState.Overdrive)
-        {
-            _fireRate = _overdriveFireRate;
-            currentSpread = overdriveSpread;
-            staffLight.color = overdriveStaffLightColor;
-            doubleShotChance = 0.45f;
-        }
-        else if (newState == HealthState.Normal)
-        {
-            _fireRate = _defaultFireRate;
-            currentSpread = defaultSpread;
-            staffLight.color = defaultStafflightColor;
-            staffLight.intensity = 1f;
-            doubleShotChance = 0.2f;
-        }
-    }
+
 
 
 }
