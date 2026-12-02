@@ -5,21 +5,10 @@ using UnityEngine.Rendering.Universal;
 
 public class StaffShotgunController : MonoBehaviour
 {
-
-
-    [SerializeField] Swipe _swipe;
-
     [SerializeField] Projectile _projectile;
     [SerializeField] ObjectPool _projectilePool;
     [SerializeField] Transform _staff;
     [SerializeField] GameObject player;
-
-
-
-    [SerializeField] private float swipeCooldown = 1.5f;
-    private bool _swipeForward = true;
-    private float nextSwipeTime = 1.0f;
-    private Swipe _activeSwipe;
 
     private float chargeTime;
     private float chargeStartTime;
@@ -63,14 +52,8 @@ public class StaffShotgunController : MonoBehaviour
         SetLookDirection();
         RotateStaff();
 
-        if (_activeSwipe != null)
-        {
-            // Swipe is currently active.
-            //_torchLight.transform.position = _activeSwipe.SwipePosition;
 
-        }
-
-            if (Input.GetMouseButtonDown(0))
+          if (Input.GetMouseButtonDown(0))
         {
             chargeStartTime = Time.time;
             chargeTime = 0f;
@@ -100,21 +83,7 @@ public class StaffShotgunController : MonoBehaviour
             chargeTime = 0f;
         }
 
-        if(Time.time >= swipeCooldown)
-        {
-            _animator.SetBool("isSwiping", false);
-        }
-
-        if(Input.GetMouseButtonDown(1))
-        {
-            if(Time.time >= nextSwipeTime)
-            {
-
-                nextSwipeTime = Time.time + swipeCooldown;
-                UseSwipe();
-            }
-            
-        }
+      
     }
 
 
@@ -209,19 +178,7 @@ public class StaffShotgunController : MonoBehaviour
         
     }
 
-    void UseSwipe()
-    {
-        _animator.SetBool("isSwiping", true);
-        AudioManager.Instance.PlayOnTorchSwiped();
-        Swipe swipe = Instantiate(_swipe);
-        swipe.Initialize(
-        GameManager.Instance.GetPlayerReference().transform.position,
-        _lookDirection,
-        _swipeForward);
 
-        _activeSwipe = swipe;
-        _swipeForward = !_swipeForward;
-}
 
 
 

@@ -15,12 +15,11 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] AudioClip _footstep;
     [SerializeField] PlayerHealthSystem _healthSystem;
-    [SerializeField] PlayerStaffController _staffController;
+    [SerializeField] StaffShotgunController _staffController;
     [SerializeField] Light2D moonlight;
     [SerializeField] Light2D torch;
 
-    Color defaultTorchColor = new Color(0.7f, 0.5f, 0.5f);
-    Color overdriveTorchColor = new Color(1.0f, 0.2f, 0.2f);
+
 
 
     [SerializeField] private SpriteRenderer playerSprite;
@@ -45,8 +44,8 @@ public class PlayerController : MonoBehaviour
         color = _characterBody.color;
         isDead = false;
         _healthSystem.OnPlayerDeath += PlayDeathAnimation;
-        _staffController = FindAnyObjectByType<PlayerStaffController>();
-        _staffController.OnGameStarted();
+        _staffController = FindAnyObjectByType<StaffShotgunController>();
+        
     }
 
     void Update()

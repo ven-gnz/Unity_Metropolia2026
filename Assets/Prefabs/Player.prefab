@@ -448,12 +448,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   movementSpeed: 0
   _characterBody: {fileID: 5206972489622863278}
-  _overdriveParticles: {fileID: 0}
   _animator: {fileID: 4949564755466446461}
   _playerDirection: {fileID: 0}
   _footstep: {fileID: 8300000, guid: b80107c534a1e2e4b95a420be9c6e197, type: 3}
   _healthSystem: {fileID: 3833155191796550076}
-  _staffController: {fileID: 3480183630426177931}
+  _staffController: {fileID: 0}
   moonlight: {fileID: 8578443528865898236}
   torch: {fileID: 2574556843782218203}
   playerSprite: {fileID: 5206972489622863278}
@@ -810,7 +809,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2265180159736499477}
-  - component: {fileID: 3480183630426177931}
   - component: {fileID: 8920803961029396265}
   m_Layer: 3
   m_Name: Staff
@@ -836,49 +834,6 @@ Transform:
   - {fileID: 7736277544944421780}
   m_Father: {fileID: 1032460311878993800}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3480183630426177931
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6978535814337503609}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0adec268cc718344a8eb43e96d0b37a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStaffController
-  _projectile: {fileID: 1853368783819410024, guid: 3d0a9e76a50fb61469acaa7b97154f4d, type: 3}
-  _fireRing: {fileID: 8482557836818539912, guid: 58448d8ab857ef34eae459fa6d3a3e3b, type: 3}
-  _tip: {fileID: 0}
-  _fireRate: 2
-  player: {fileID: 0}
-  _projectilePool: {fileID: 0}
-  _staffCollider: {fileID: 8920803961029396265}
-  spreadBuildUpCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!58 &8920803961029396265
 CircleCollider2D:
   m_ObjectHideFlags: 0

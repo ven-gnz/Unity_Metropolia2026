@@ -2800,6 +2800,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 434113686}
   m_CullTransparentMesh: 1
+--- !u!4 &458143394 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7552794884325278855, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+  m_PrefabInstance: {fileID: 6506244965204465635}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &461662961
 GameObject:
   m_ObjectHideFlags: 0
@@ -4802,12 +4807,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7abbad07c2c8af3488fc4720e65fbe63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaffShotgunController
-  _swipe: {fileID: 1948149831696240166, guid: 58448d8ab857ef34eae459fa6d3a3e3b, type: 3}
   _projectile: {fileID: 1853368783819410024, guid: 3d0a9e76a50fb61469acaa7b97154f4d, type: 3}
   _projectilePool: {fileID: 690569167}
   _staff: {fileID: 690569169}
   player: {fileID: 1861740455}
-  swipeCooldown: 1.5
   mainCamera: {fileID: 0}
   _animator: {fileID: 1385582825}
 --- !u!4 &690569169 stripped
@@ -11424,6 +11427,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 420ebb80bf7d9624194ffc03e708699e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDirection
+--- !u!114 &1861740479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1861740455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25e36ce37bd221340a0053ec4d6bb933, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TorchController
+  _torchLight: {fileID: 0}
+  normalIntensity: 2
+  swipeIntensity: 0.3
+  _animator: {fileID: 1385582825}
+  _torchPosition: {fileID: 458143394}
+  _swipe: {fileID: 1948149831696240166, guid: 58448d8ab857ef34eae459fa6d3a3e3b, type: 3}
+  swipeCooldown: 1.5
+  mainCamera: {fileID: 0}
+  _playerDirection: {fileID: 0}
+  _horizontalOffset: 0.15
+  _verticalOffset: 0.15
 --- !u!1 &1863520511
 GameObject:
   m_ObjectHideFlags: 0
@@ -13413,6 +13439,10 @@ PrefabInstance:
       value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 3602792160879165406, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3602792160879165406, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       propertyPath: m_PointLightInnerAngle
       value: 0
       objectReference: {fileID: 0}
@@ -13809,12 +13839,17 @@ PrefabInstance:
       value: -1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1755838120169553984, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+    - {fileID: 6334571388243027728, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2974824821760234103, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1861740461}
+    - targetCorrespondingSourceObject: {fileID: 2974824821760234103, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1861740479}
     - targetCorrespondingSourceObject: {fileID: 6978535814337503609, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       insertIndex: -1
       addedObject: {fileID: 690569167}
