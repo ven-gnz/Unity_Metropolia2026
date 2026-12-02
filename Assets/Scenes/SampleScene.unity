@@ -2805,6 +2805,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7552794884325278855, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
   m_PrefabInstance: {fileID: 6506244965204465635}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &458143395 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2574556843782218203, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+  m_PrefabInstance: {fileID: 6506244965204465635}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
 --- !u!1 &461662961
 GameObject:
   m_ObjectHideFlags: 0
@@ -11439,17 +11450,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25e36ce37bd221340a0053ec4d6bb933, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TorchController
-  _torchLight: {fileID: 0}
+  _torchLight: {fileID: 458143395}
   normalIntensity: 2
-  swipeIntensity: 0.3
+  swipeIntensity: 4
   _animator: {fileID: 1385582825}
   _torchPosition: {fileID: 458143394}
   _swipe: {fileID: 1948149831696240166, guid: 58448d8ab857ef34eae459fa6d3a3e3b, type: 3}
   swipeCooldown: 1.5
   mainCamera: {fileID: 0}
   _playerDirection: {fileID: 0}
-  _horizontalOffset: 0.15
-  _verticalOffset: 0.15
+  _positionLerpSpeed: 8
 --- !u!1 &1863520511
 GameObject:
   m_ObjectHideFlags: 0

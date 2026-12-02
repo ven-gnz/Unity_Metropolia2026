@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using System;
 using UnityEngine.UIElements;
 
 public class Swipe : MonoBehaviour
@@ -32,6 +33,8 @@ public class Swipe : MonoBehaviour
 
     private float _halfAngleDegrees;
     private float _halfAngleRadians;
+
+    public event Action OnSwipeFinished;
 
     public void Initialize(
     Vector2 origin,
@@ -72,18 +75,20 @@ public class Swipe : MonoBehaviour
     }
 
 
-    void Start()
-    {
-
-      
-        Destroy(gameObject, _lifetime);
-    }
+  
 
     // Update is called once per frame
     void Update()
     {
         
         _elapsed += Time.deltaTime;
+
+        if (_elapsed >= _lifetime)
+        {
+            OnSwipeFinished?.Invoke();
+            Destroy(gameObject);
+            return;
+        }
 
         float progress = Mathf.Clamp01(
             _elapsed / (0.5f * _lifetime)
