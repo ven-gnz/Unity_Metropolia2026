@@ -13388,6 +13388,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2574556843782218203, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2574556843782218203, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      propertyPath: m_Color.g
+      value: 0.36862746
+      objectReference: {fileID: 0}
+    - target: {fileID: 2574556843782218203, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2974824821760234103, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       propertyPath: m_Name
       value: Player
@@ -13467,6 +13479,22 @@ PrefabInstance:
     - target: {fileID: 4519564552527627364, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       propertyPath: m_LocalScale.y
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5206972489622863278, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5206972489622863278, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      propertyPath: m_Color.b
+      value: 0.58629405
+      objectReference: {fileID: 0}
+    - target: {fileID: 5206972489622863278, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      propertyPath: m_Color.g
+      value: 0.66919863
+      objectReference: {fileID: 0}
+    - target: {fileID: 5206972489622863278, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8113208
       objectReference: {fileID: 0}
     - target: {fileID: 5206972489622863278, guid: 638c03f4f93983d4faf02274b21bf692, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
