@@ -94,8 +94,8 @@ public class PlayerStaffController : MonoBehaviour
         {
             spreadTime = 0f;
         }
-        if (isFiring && Time.time >= _nextFireTime
-            && playerHealth.TryRequestProjectile())
+        if (isFiring && Time.time >= _nextFireTime 
+            && playerHealth.TryRequestProjectile()) // the whole class is deprecated isn't it, but I did have to touch on on here...
         {
             _nextFireTime = Time.time + 1f / _fireRate;
             Shoot();

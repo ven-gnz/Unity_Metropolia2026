@@ -4822,6 +4822,10 @@ MonoBehaviour:
   _projectilePool: {fileID: 690569167}
   _staff: {fileID: 690569169}
   player: {fileID: 1861740455}
+  _healthSystem: {fileID: 1861740468}
+  _playerController: {fileID: 1861740471}
+  recoilForce: 3
+  fireCooldown: 0.33
   mainCamera: {fileID: 0}
   _animator: {fileID: 1385582825}
 --- !u!4 &690569169 stripped

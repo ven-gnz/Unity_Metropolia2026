@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
 {
 
     private Rigidbody2D _rb;
-    [SerializeField] float movementSpeed = 10.0f;
+    float movementSpeed = 3.0f;
     [SerializeField] SpriteRenderer _characterBody;
     [SerializeField] private Animator _animator;
     [SerializeField] private PlayerDirection _playerDirection;
@@ -17,9 +17,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] PlayerHealthSystem _healthSystem;
     [SerializeField] StaffShotgunController _staffController;
     [SerializeField] Light2D moonlight;
-    [SerializeField] Light2D torch;
 
-
+    private float recoilRecoverySpeed = 3f;
+    private Vector2 recoilVelocity;
 
 
     [SerializeField] private SpriteRenderer playerSprite;
@@ -46,6 +46,11 @@ public class PlayerController : MonoBehaviour
         _healthSystem.OnPlayerDeath += PlayDeathAnimation;
         _staffController = FindAnyObjectByType<StaffShotgunController>();
         
+    }
+
+    public void ApplyRecoil(Vector2 direction, float force)
+    {
+        recoilVelocity += direction.normalized * force;
     }
 
     void Update()
@@ -80,7 +85,14 @@ public class PlayerController : MonoBehaviour
 
         Vector2 movement = new Vector2(moveHorizontal, moveVertical);
         movement = Vector2.ClampMagnitude(movement, 1.0f);
-        _rb.linearVelocity = movement * movementSpeed;
+
+        recoilVelocity = Vector2.Lerp(
+            recoilVelocity,
+            Vector2.zero,
+            recoilRecoverySpeed * Time.deltaTime
+            );
+
+        _rb.linearVelocity = movement * movementSpeed + recoilVelocity;
 
         bool characterIsWalking = movement.magnitude > 0.0f;
         _animator.SetBool("isWalking", characterIsWalking);

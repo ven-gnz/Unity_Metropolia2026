@@ -9,7 +9,7 @@ public class PlayerHealthSystem : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    float NormalMaxHealth = 100f;
+    float NormalMaxHealth = 200f;
 
     float _currentHealth;
     float _currentMaxHealth;
@@ -46,7 +46,7 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private void Awake()
     {
-        _currentHealth = 40f;
+        _currentHealth = 70f;
         _currentMaxHealth = NormalMaxHealth;
     }
 
@@ -86,12 +86,12 @@ public class PlayerHealthSystem : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.Alpha0))
         {
-            _currentHealth -= 10f * Time.deltaTime;
+            _currentHealth -= 50 * Time.deltaTime;
         }
 
         if (Input.GetKey(KeyCode.Alpha1))
         {
-            _currentHealth += 10f * Time.deltaTime;
+            _currentHealth += 50 * Time.deltaTime;
         }
     }
 
@@ -136,13 +136,14 @@ public class PlayerHealthSystem : MonoBehaviour
     public bool TryRequestProjectile()
     {
 
-        if (_currentHealth > 0.4f) // Gotta try a couple of thresholds with the simplified mechanics
+        const float healthCost = 15f;
+        const float healthMargin = 5.0f;
 
-        {
-            _currentHealth -= 0.2f;
-            return true;
-        }
-        return false;
+        if (_currentHealth < healthCost + healthMargin)
+            return false;
+
+        _currentHealth -= healthCost;
+        return true;
     }
 
 

@@ -10,24 +10,19 @@ public class StaffShotgunController : MonoBehaviour
     [SerializeField] Transform _staff;
     [SerializeField] GameObject player;
 
-    private float chargeTime;
-    private float chargeStartTime;
-    private float minChargeTime = 0.5f;
-    private float maxChargeTime = 3.5f;
-    private bool isCharging;
+    [SerializeField] PlayerHealthSystem _healthSystem;
+    [SerializeField] private PlayerController _playerController;
+    private float recoilForce = 6f;
 
-    int shots;
-    float defaultShots = 20.0f;
-    float maxShots = 140.0f;
 
-    float innerCone = 7.5f;
+    [SerializeField] private float fireCooldown = 0.33f;
+    private bool canShoot = true;
+
+    float innerCone = 10.0f;
+    float innerConeSpreadIncrease = 2.5f;
 
     float spawnRadius = 0.15f;
     float pelletSpread = 1f;
-
-    float waveDelay = 0.05f;
-
-    int clusters;
 
     public Camera mainCamera;
     Vector2 _lookDirection;
@@ -41,7 +36,7 @@ public class StaffShotgunController : MonoBehaviour
     }
     void Start()
     {
-
+        
     }
 
     // Update is called once per frame
@@ -52,76 +47,49 @@ public class StaffShotgunController : MonoBehaviour
         SetLookDirection();
         RotateStaff();
 
-
-          if (Input.GetMouseButtonDown(0))
+        if(Input.GetMouseButtonDown(0))
         {
-            chargeStartTime = Time.time;
-            chargeTime = 0f;
-            isCharging = false;
+            Shoot();
         }
-
-        if (Input.GetMouseButton(0))
-        {
-            chargeTime = Time.time - chargeStartTime;
-            if (!isCharging && chargeTime >= minChargeTime) isCharging = true;
-            chargeTime = Mathf.Clamp(chargeTime, 0f, maxChargeTime);
-        }
-
-        if(Input.GetMouseButtonUp(0))
-        {
-
-            if (isCharging)
-            {
-                Shoot(chargeTime);
-            }
-            else
-            {
-                Shoot(minChargeTime);
-            }
-
-            isCharging = false;
-            chargeTime = 0f;
-        }
-
       
     }
 
-
-    void Shoot(float chargeTime)
+    void Shoot()
     {
 
-        float chargePercent = Mathf.InverseLerp(
-              minChargeTime,
-              maxChargeTime,
-              chargeTime);
+        if (!canShoot)
+            return;
 
-        shots = Mathf.RoundToInt(Mathf.Lerp(defaultShots, maxShots, chargePercent));
-        clusters = Mathf.Max(1, shots / 5);
+        if (!_healthSystem.TryRequestProjectile())
+            return;
 
+        FireWave(5);
 
-        StartCoroutine(FireWaves());
-      
+        AudioManager.Instance.PlayProjectileShoot();
+        ApplyRecoil();
+
+        StartCoroutine(FireCooldown());
+
     }
 
-    IEnumerator FireWaves()
+    IEnumerator FireCooldown()
     {
-        int shotsRemaining = shots;
+        canShoot = false;
 
-        while(shotsRemaining > 0)
-        {
-            int clustersThisWave = Mathf.Min(5, Mathf.CeilToInt(shotsRemaining / 5f));
+        yield return new WaitForSeconds(fireCooldown);
 
-            FireWave(clustersThisWave);
-            AudioManager.Instance.PlayProjectileShoot();
-            shotsRemaining -= clustersThisWave * 5;
-            if(shotsRemaining > 0)
-            {
-                AudioManager.Instance.PlayProjectileShoot();
-                yield return new WaitForSeconds(waveDelay);
-            }
-           
-        }
+        canShoot = true;
     }
+
+
+    void ApplyRecoil()
+    {
+        _playerController.ApplyRecoil(-_lookDirection, recoilForce);
+    }
+
+
+
+
 
     void FireWave(int clustersThisWave)
     {
