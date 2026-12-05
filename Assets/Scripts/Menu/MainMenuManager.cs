@@ -15,7 +15,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] CanvasGroup _AudioSettingsCG;
     [SerializeField] CanvasGroup _VideoSettingsCG;
     [SerializeField] CanvasGroup _GameplaySettingsCG;
-    float _fadeDuration = 12f;
+    float _fadeDuration = 30f;
 
 
     void Awake()
@@ -36,7 +36,7 @@ public class MainMenuManager : MonoBehaviour
     IEnumerator FadeFromBlack()
     {
 
-        yield return new WaitForSecondsRealtime(1.5f);
+        yield return new WaitForSecondsRealtime(4.5f);
 
         float elapsed = 0f;
 

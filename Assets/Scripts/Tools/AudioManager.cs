@@ -185,7 +185,7 @@ public class AudioManager : MonoBehaviour
         }
 
         _musicSource.clip = _startupMusic;
-        _musicSource.loop = false;
+        _musicSource.loop = true;
         _musicSource.Play();
         
     }

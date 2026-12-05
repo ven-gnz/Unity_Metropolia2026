@@ -3481,7 +3481,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481113281}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -4824,7 +4824,6 @@ MonoBehaviour:
   player: {fileID: 1861740455}
   _healthSystem: {fileID: 1861740468}
   _playerController: {fileID: 1861740471}
-  recoilForce: 3
   fireCooldown: 0.33
   mainCamera: {fileID: 0}
   _animator: {fileID: 1385582825}
@@ -9907,7 +9906,7 @@ MonoBehaviour:
   _mixer: {fileID: 24100000, guid: 63e9ff453c6f5f247b4f4fdb649ac8d4, type: 2}
   _musicSource: {fileID: 1699024762}
   _sfxGroup: {fileID: -1269738730901460075, guid: 63e9ff453c6f5f247b4f4fdb649ac8d4, type: 2}
-  _startupMusic: {fileID: 8300000, guid: 5edd5a5c27cf08e47a6bc8500f39b827, type: 3}
+  _startupMusic: {fileID: 8300000, guid: 220f1d1f7e6961d409578252ec0721ed, type: 3}
   _countdownClip: {fileID: 8300000, guid: d8c54007f28667f4281f345e28a4c614, type: 3}
   _musicClips:
   - {fileID: 8300000, guid: 2e60e45ca131394469e8b12e9b91c5af, type: 3}
