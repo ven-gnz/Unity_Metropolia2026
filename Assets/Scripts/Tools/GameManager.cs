@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
     public bool ShowBloodEffects { get; private set; }
 
     [SerializeField] MainMenuManager _mainMenuManager;
+    private string bossTestSceneName = "BossTestScene";
 
     void Awake()
     {
@@ -110,7 +111,14 @@ public class GameManager : MonoBehaviour
         _mainMenuManager = FindAnyObjectByType<MainMenuManager>();
         timer = FindAnyObjectByType<Timer>();
         _enemyManager = FindAnyObjectByType<EnemyManager>();
-   
+
+        if (scene.name == bossTestSceneName)
+        {
+            startGameOnSceneLoad = true;
+            State = GameState.InMenu;
+            Time.timeScale = 1f;
+        }
+
         StartCoroutine(InitializeLevel());
     }
 
@@ -125,6 +133,9 @@ public class GameManager : MonoBehaviour
     // On application start, the gamestate is in menu
     void Start()
     {
+        if (SceneManager.GetActiveScene().name == bossTestSceneName)
+            return;
+
         State = GameState.InMenu;
         _mainMenuManager.OpenMainMenu();
     }
