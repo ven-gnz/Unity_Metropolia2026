@@ -74,6 +74,7 @@ public class BossAI : MonoBehaviour
         else if (canAttack && distance >= attackExitRange)
         {
             canAttack = false;
+            ResumeChasing(playerController.transform);
         }
 
         if (!canAttack && Time.time >= nextRepathTime)
