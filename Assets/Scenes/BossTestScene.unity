@@ -870,7 +870,7 @@ GameObject:
   - component: {fileID: 65350951}
   - component: {fileID: 65350952}
   - component: {fileID: 65350953}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Boss
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -955,7 +955,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 2.5
+  m_Radius: 2.7
 --- !u!195 &65350952
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -12720,7 +12720,7 @@ GameObject:
   - component: {fileID: 2077582547}
   - component: {fileID: 2077582546}
   - component: {fileID: 2077582548}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: BossVisual
   m_TagString: Enemy
   m_Icon: {fileID: 0}
