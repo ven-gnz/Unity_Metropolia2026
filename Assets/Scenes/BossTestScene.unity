@@ -901,7 +901,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 65350948}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -990,6 +990,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9053d50643e056a4b89cbd5f23ca2040, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAI
+  _animator: {fileID: 2077582547}
 --- !u!1 &104811131
 GameObject:
   m_ObjectHideFlags: 0
@@ -12718,6 +12719,7 @@ GameObject:
   - component: {fileID: 2077582545}
   - component: {fileID: 2077582547}
   - component: {fileID: 2077582546}
+  - component: {fileID: 2077582548}
   m_Layer: 8
   m_Name: BossVisual
   m_TagString: Enemy
@@ -12821,6 +12823,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2077582548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2077582544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2198f797e4fd7e49ba865fd7ba4d589, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossAnimationEvents
+  bossAI: {fileID: 65350953}
 --- !u!1 &2094880818
 GameObject:
   m_ObjectHideFlags: 0
