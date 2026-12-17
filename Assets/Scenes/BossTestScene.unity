@@ -12348,6 +12348,7 @@ GameObject:
   - component: {fileID: 2030963768}
   - component: {fileID: 2030963770}
   - component: {fileID: 2030963771}
+  - component: {fileID: 2030963772}
   m_Layer: 0
   m_Name: GameManagerObject
   m_TagString: Untagged
@@ -12417,6 +12418,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransitionsManager
   _bloodMoonOverlay: {fileID: 1198356005}
+--- !u!114 &2030963772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2030963767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba4d68924e8b61144931d026e8806e23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursorManager
+  cursorTex: {fileID: 2800000, guid: 5f5b10c18e433b6428cb788f66a56cd1, type: 3}
 --- !u!1 &2037287042
 GameObject:
   m_ObjectHideFlags: 0
