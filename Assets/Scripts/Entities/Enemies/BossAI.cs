@@ -14,8 +14,8 @@ public class BossAI : MonoBehaviour
     private float repathRate = 0.15f;
     private float nextRepathTime;
 
-    enum Attack { ClawLeft, ClawRight, Stomp}
-    private int maxQueuedAttacks = 5;
+    enum Attack { ClawLeft, ClawRight, StompLeft, StompRight}
+    private int maxQueuedAttacks = 25;
     private Queue<Attack> attackQueue = new Queue<Attack>();
 
     PlayerController playerController;
@@ -23,6 +23,16 @@ public class BossAI : MonoBehaviour
     private bool isAttacking;
 
     [SerializeField] Animator _animator;
+
+    private int attackIndex = 0;
+
+    private readonly Attack[] attackRotation =
+    {
+    Attack.StompLeft,
+    Attack.ClawLeft,
+    Attack.StompRight,
+    Attack.ClawRight
+};
 
     private void Awake()
     {
@@ -96,7 +106,7 @@ public class BossAI : MonoBehaviour
             BufferAttacks();
 
         Attack nextAttack = attackQueue.Dequeue();
-
+        isAttacking = true;
         switch (nextAttack)
         {
             case Attack.ClawLeft:
@@ -107,8 +117,11 @@ public class BossAI : MonoBehaviour
                 _animator.SetTrigger("ClawRight");
                 break;
 
-            case Attack.Stomp:
-                Debug.Log("Stomp!");
+            case Attack.StompLeft:
+                _animator.SetTrigger("StompLeft");
+                break;
+            case Attack.StompRight:
+                _animator.SetTrigger("StompRight");
                 break;
         }
 
@@ -116,16 +129,27 @@ public class BossAI : MonoBehaviour
 
     private Attack ChooseAttack()
     {
+
+        /*
         float choice = UnityEngine.Random.value;
 
-        if (choice > 0.8f)
+        if (choice > 0.51f)
         {
-            return Attack.Stomp;
+            
+            return UnityEngine.Random.value > 0.56f 
+                ? Attack.StompLeft 
+                : Attack.StompRight;
         }
 
-        return UnityEngine.Random.value > 0.64f
+        return UnityEngine.Random.value > 0.51f
             ? Attack.ClawLeft
             : Attack.ClawRight;
+        */
+        Attack attack = attackRotation[attackIndex];
+
+        attackIndex = (attackIndex + 1) % attackRotation.Length;
+        
+        return attack;
     }
 
     private void BufferAttacks()
