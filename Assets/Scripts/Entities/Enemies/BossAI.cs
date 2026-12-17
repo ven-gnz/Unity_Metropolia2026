@@ -104,7 +104,7 @@ public class BossAI : MonoBehaviour
                 break;
 
             case Attack.ClawRight:
-                Debug.Log("Claw right");
+                _animator.SetTrigger("ClawRight");
                 break;
 
             case Attack.Stomp:

@@ -8,6 +8,8 @@ public class BloodMoonController : MonoBehaviour
 
     [SerializeField] private CanvasGroup FaintBloodMoonCanvasGroup;
     [SerializeField] private RectMask2D BloodMoonGlowMask;
+    PlayerController pc;
+    private bool bloodMoonFullTest = false;
 
     Vector4 maskPaddingVector = new Vector4(
         0f,
@@ -18,7 +20,25 @@ public class BloodMoonController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-    
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "BossTestScene")
+            return;
+
+        if (Input.GetKeyDown(KeyCode.Alpha9) || Input.GetKeyDown(KeyCode.Keypad9))
+        {
+            bloodMoonFullTest = !bloodMoonFullTest;
+
+            if (bloodMoonFullTest)
+            {
+                BloodMoonGlowMask.padding = Vector4.zero;
+                FaintBloodMoonCanvasGroup.alpha = 1.0f;
+                pc.SetMoonLightIntensityTest(2.5f);
+            }
+          
+                UpdateBloodMoon();
+            
+
+            Debug.Log("DEV: Force Full Blood Moon = " + bloodMoonFullTest);
+        }
     }
 
     public void Initialize()
@@ -26,7 +46,7 @@ public class BloodMoonController : MonoBehaviour
 
         BloodMoonGlowMask.padding = maskPaddingVector;
         FaintBloodMoonCanvasGroup.alpha = 0f;
-
+        pc = FindAnyObjectByType<PlayerController>();
         BloodSystem.Instance.OnBloodCollected += UpdateBloodMoon;
     }
 
@@ -48,7 +68,10 @@ public class BloodMoonController : MonoBehaviour
 
         float quotaSecond = BloodSystem.Instance.BloodMoonFullQuota;
 
-        float paddingMod = BloodSystem.Instance.TotalBloodCollected / BloodSystem.Instance.BloodMoonFullQuota;
+        float paddingMod = bloodMoonFullTest
+        ? 1f
+        : BloodSystem.Instance.TotalBloodCollected / BloodSystem.Instance.BloodMoonFullQuota;
+        if (bloodMoonFullTest) pc.SetMoonLightIntensityTest(2.5f);
         paddingMod = Mathf.Min(1.0f, paddingMod);
         
         BloodMoonGlowMask.padding =

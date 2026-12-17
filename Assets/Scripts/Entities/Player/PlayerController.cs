@@ -171,4 +171,9 @@ public class PlayerController : MonoBehaviour
         
         moonlight.intensity = intensity;
     }
+
+    public void SetMoonLightIntensityTest(float inte)
+    {
+        moonlight.intensity = inte;
+    }
 }
