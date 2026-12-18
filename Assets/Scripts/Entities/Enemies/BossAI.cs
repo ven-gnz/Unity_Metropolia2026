@@ -9,7 +9,7 @@ public class BossAI : MonoBehaviour
 
     private NavMeshAgent _agent;
 
-    private float attackEnterRange = 3f;
+    private float attackEnterRange = 3.75f;
     private float attackExitRange = 5f;
     private float repathRate = 0.15f;
     private float nextRepathTime;
@@ -18,6 +18,8 @@ public class BossAI : MonoBehaviour
     private int maxQueuedAttacks = 25;
     private Queue<Attack> attackQueue = new Queue<Attack>();
 
+
+    private float hitboxOffset = 0.1f;
     PlayerController playerController;
     private bool canAttack;
     private bool isAttacking;
@@ -160,17 +162,50 @@ public class BossAI : MonoBehaviour
         }
     }
 
+    float triangleRadius = 4.75f;
     private void OnDrawGizmos()
     {
-        Gizmos.color = Color.blue;
-        Gizmos.DrawSphere(Vector3.zero, attackExitRange);
+        Vector3 origin = transform.position;
+        origin.z += hitboxOffset;
 
-        Gizmos.color = Color.red;
-        Gizmos.DrawSphere(Vector3.zero, attackEnterRange);
+        Gizmos.color = Color.orange;
+        Gizmos.DrawWireSphere(origin, attackEnterRange);
+
+        Gizmos.color = Color.orangeRed;
+        Gizmos.DrawWireSphere(origin, attackExitRange);
+
+        // Four quadrants
+        DrawQuadrantTriangle(origin, 1, 1, Color.red);     // Top right
+        DrawQuadrantTriangle(origin, -1, 1, Color.blue);   // Top left
+        DrawQuadrantTriangle(origin, -1, -1, Color.yellow);// Bottom left
+        DrawQuadrantTriangle(origin, 1, -1, Color.green);  // Bottom right
+    }
+
+    private void DrawQuadrantTriangle(
+        Vector3 origin,
+        int xDirection,
+        int yDirection,
+        Color color)
+    {
+        Vector3 pointA = origin;
+
+        Vector3 pointB = origin + new Vector3(
+            xDirection * triangleRadius, 0f, 0f);
+
+        Vector3 pointC = origin + new Vector3(
+            0f, yDirection * triangleRadius, 0f);
+
+        Gizmos.color = color;
+
+        Gizmos.DrawLine(pointA, pointB);
+        Gizmos.DrawLine(pointA, pointC);
+        Gizmos.DrawLine(pointB, pointC);
     }
 
     public void AttackFinished()
     {
         isAttacking = false;
     }
+
+
 }
