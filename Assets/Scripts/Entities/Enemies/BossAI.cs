@@ -17,6 +17,8 @@ public class BossAI : MonoBehaviour
     enum Attack { ClawLeft, ClawRight, StompLeft, StompRight}
     private Attack currentAttack;
     private int maxQueuedAttacks = 25;
+    private Attack lastPreferredAttack;
+    private bool hasPreferredAttack;
     private Queue<Attack> attackQueue = new Queue<Attack>();
 
 
@@ -27,15 +29,7 @@ public class BossAI : MonoBehaviour
 
     [SerializeField] Animator _animator;
 
-    private int attackIndex = 0;
 
-    private readonly Attack[] attackRotation =
-    {
-    Attack.StompLeft,
-    Attack.ClawLeft,
-    Attack.StompRight,
-    Attack.ClawRight
-};
 
     private void Awake()
     {
@@ -72,22 +66,30 @@ public class BossAI : MonoBehaviour
         if (!_agent.isActiveAndEnabled || !_agent.isOnNavMesh)
             return;
 
-        Vector2 playerPos = new Vector2(playerController.transform.position.x, playerController.transform.position.y);
+        Vector2 playerPos = new Vector2(
+            playerController.transform.position.x,
+            playerController.transform.position.y);
         float distance = Vector2.Distance(
             new Vector2(transform.position.x, transform.position.y)
             , playerPos);
 
-        BufferAttacks();
+        if (distance >= attackExitRange)
+        {
+            if (canAttack)
+            {
+                canAttack = false;
+                attackQueue.Clear();
+                hasPreferredAttack = false;
+                ResumeChasing(playerController.transform);
+            }
+        }
 
-        if (!canAttack && distance <= attackEnterRange)
+        else if (!canAttack && distance <= attackEnterRange)
         {
             canAttack = true;
             StopForAttack();
-        }
-        else if (canAttack && distance >= attackExitRange)
-        {
-            canAttack = false;
-            ResumeChasing(playerController.transform);
+            attackQueue.Clear();
+            hasPreferredAttack = false;
         }
 
         if (!canAttack && Time.time >= nextRepathTime)
@@ -96,7 +98,20 @@ public class BossAI : MonoBehaviour
             nextRepathTime = Time.time + repathRate;
         }
 
-        if (canAttack && !isAttacking)
+        if (canAttack)
+        {
+            Attack preferred = GetPreferredAttackFromPlayerQuadrant();
+
+            if (attackQueue.Count == 0 ||
+                !hasPreferredAttack ||
+                preferred != lastPreferredAttack)
+            {
+                attackQueue.Clear();
+                BufferAttacks();
+            }
+        }
+
+        if (canAttack && !isAttacking && attackQueue.Count > 0)
         {
             ExecuteAttack();
         }
@@ -132,37 +147,46 @@ public class BossAI : MonoBehaviour
 
     }
 
-    private Attack ChooseAttack()
+    private Attack GetPreferredAttackFromPlayerQuadrant()
     {
+        Vector2 offset = (Vector2)playerController.transform.position -
+                         (Vector2)transform.position;
 
-        /*
-        float choice = UnityEngine.Random.value;
+        if (offset.x < 0 && offset.y >= 0)
+            return Attack.ClawLeft;
 
-        if (choice > 0.51f)
-        {
-            
-            return UnityEngine.Random.value > 0.56f 
-                ? Attack.StompLeft 
-                : Attack.StompRight;
-        }
+        if (offset.x >= 0 && offset.y >= 0)
+            return Attack.ClawRight;
 
-        return UnityEngine.Random.value > 0.51f
-            ? Attack.ClawLeft
-            : Attack.ClawRight;
-        */
-        Attack attack = attackRotation[attackIndex];
+        if (offset.x < 0 && offset.y < 0)
+            return Attack.StompLeft;
 
-        attackIndex = (attackIndex + 1) % attackRotation.Length;
-        
-        return attack;
+        return Attack.StompRight;
     }
+
+
 
     private void BufferAttacks()
     {
-        while(attackQueue.Count < maxQueuedAttacks)
+   
+
+        Attack preferred = GetPreferredAttackFromPlayerQuadrant();
+
+        while (attackQueue.Count < maxQueuedAttacks)
         {
-            attackQueue.Enqueue(ChooseAttack());
+            if (Random.value < 0.7f)
+            {
+                attackQueue.Enqueue(preferred);
+            }
+            else
+            {
+                Attack randomAttack = (Attack)Random.Range(0, 4);
+                attackQueue.Enqueue(randomAttack);
+            }
         }
+
+        lastPreferredAttack = preferred;
+        hasPreferredAttack = true;
     }
 
     float triangleRadius = 5.25f;
