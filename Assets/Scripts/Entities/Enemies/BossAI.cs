@@ -15,6 +15,7 @@ public class BossAI : MonoBehaviour
     private float nextRepathTime;
 
     enum Attack { ClawLeft, ClawRight, StompLeft, StompRight}
+    private Attack currentAttack;
     private int maxQueuedAttacks = 25;
     private Queue<Attack> attackQueue = new Queue<Attack>();
 
@@ -108,6 +109,7 @@ public class BossAI : MonoBehaviour
             BufferAttacks();
 
         Attack nextAttack = attackQueue.Dequeue();
+        currentAttack = nextAttack;
         isAttacking = true;
         switch (nextAttack)
         {
@@ -126,6 +128,7 @@ public class BossAI : MonoBehaviour
                 _animator.SetTrigger("StompRight");
                 break;
         }
+        CheckAttackHit();
 
     }
 
@@ -162,7 +165,7 @@ public class BossAI : MonoBehaviour
         }
     }
 
-    float triangleRadius = 4.75f;
+    float triangleRadius = 5.25f;
     private void OnDrawGizmos()
     {
         Vector3 origin = transform.position;
@@ -200,6 +203,45 @@ public class BossAI : MonoBehaviour
         Gizmos.DrawLine(pointA, pointB);
         Gizmos.DrawLine(pointA, pointC);
         Gizmos.DrawLine(pointB, pointC);
+    }
+
+    private bool IsPlayerInsideQuadrant(Attack attack)
+    {
+
+        Vector2 offset = (Vector2)playerController.transform.position -
+                         (Vector2)transform.position;
+
+        if (offset.sqrMagnitude > triangleRadius * triangleRadius)
+            return false;
+
+        switch (attack)
+        {
+            case Attack.ClawLeft:
+                return offset.x < 0 && offset.y > 0;
+
+            case Attack.ClawRight:
+                return offset.x > 0 && offset.y > 0;
+
+            case Attack.StompLeft:
+                return offset.x < 0 && offset.y < 0;
+
+            case Attack.StompRight:
+                return offset.x > 0 && offset.y < 0;
+        }
+
+        return false;
+    }
+
+    public void CheckAttackHit()
+    {
+        if (IsPlayerInsideQuadrant(currentAttack))
+        {
+            Debug.Log(currentAttack + " HIT PLAYER!");
+        }
+        else
+        {
+            Debug.Log(currentAttack + " MISSED PLAYER!");
+        }
     }
 
     public void AttackFinished()
